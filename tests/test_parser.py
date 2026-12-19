@@ -970,6 +970,7 @@ def test_parsererror_repr():
 
 def test_timelex_split_ascii_fast_path_parity():
     from io import StringIO
+
     from dateutil.parser._parser import _timelex
 
     cases = [
@@ -998,7 +999,13 @@ def test_timelex_split_ascii_fast_path_parity():
         assert _timelex.split(case) == list(_timelex(case))
 
     # File-like streams still work
-    assert _timelex.split(StringIO("2026-12-19")) == ["2026", "-", "12", "-", "19"]
+    assert _timelex.split(StringIO("2026-12-19")) == [
+        "2026",
+        "-",
+        "12",
+        "-",
+        "19",
+    ]
 
     # Subclasses overriding character predicates bypass the _timelex fast path
     class CustomTimelex(_timelex):

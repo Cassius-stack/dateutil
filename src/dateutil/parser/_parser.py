@@ -54,10 +54,19 @@ __all__ = ["parse", "parserinfo", "ParserError"]
 class _timelex:
     # Fractional seconds are sometimes split by a comma
     _split_decimal = re.compile("([.,])")
-    _ascii_ws_trans = str.maketrans({
-        "\t": " ", "\n": " ", "\r": " ", "\x0b": " ", "\x0c": " ",
-        "\x1c": " ", "\x1d": " ", "\x1e": " ", "\x1f": " ",
-    })
+    _ascii_ws_trans = str.maketrans(
+        {
+            "\t": " ",
+            "\n": " ",
+            "\r": " ",
+            "\x0b": " ",
+            "\x0c": " ",
+            "\x1c": " ",
+            "\x1d": " ",
+            "\x1e": " ",
+            "\x1f": " ",
+        }
+    )
     _ascii_simple_re = re.compile(r"[A-Za-z]+|[0-9]+(?:\.[0-9]+)?|.")
     _ascii_complex_re = re.compile(
         r"[A-Za-z]\.|\.[A-Za-z.]|\.$|[0-9]+\.[0-9]+\.|[0-9]{2,},[0-9.]"
@@ -207,7 +216,9 @@ class _timelex:
                 if "\x00" in s:
                     s = s.replace("\x00", "")
                 s = s.translate(cls._ascii_ws_trans)
-                if ("." not in s and "," not in s) or cls._ascii_complex_re.search(s) is None:
+                if (
+                    "." not in s and "," not in s
+                ) or cls._ascii_complex_re.search(s) is None:
                     return cls._ascii_simple_re.findall(s)
         return list(cls(s))
 
